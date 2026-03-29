@@ -1,0 +1,18 @@
+# Example configuration for rvlm_redmine_random_database_ids.
+#
+# Copy this file to configuration.yml and adjust to your needs. Top-level keys
+# are PostgreSQL table names whose `id` column DEFAULT expression will be
+# overridden on Redmine startup.
+#
+# IMPORTANT:
+# Choose a strategy for each table once and stick with it. While it is
+# technically possible to change the strategy later (the plugin will overwrite
+# the DEFAULT expression on every startup), it will NOT account for IDs that
+# already exist in the table. If you switch strategies, either accept the
+# possibility of conflicts or pick a non-overlapping range.
+
+# --- uniform_noretry ---
+issues:
+  strategy: uniform_noretry
+  min: 10000
+  max: 2147483647
