@@ -15,7 +15,7 @@ module Rvlm::Redmine::RandomDatabaseIds
 
       def sql_statements(table_name)
         qq_table = qq_ident(table_name)
-        qq_func = qq_ident("rvlm_random_id_#{table_name}")
+        qq_func = qq_rvlm_func_name(table_name)
 
         sql_create_function = <<~SQL
           CREATE OR REPLACE FUNCTION #{qq_func}()

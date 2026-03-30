@@ -44,7 +44,11 @@ module Rvlm::Redmine::RandomDatabaseIds
       %("#{name}")
     end
 
-    def q_sequence_name(table_name)
+    def qq_rvlm_func_name(table_name)
+      qq_ident("rvlm_random_id_#{table_name}")
+    end
+
+    def q_redmine_seq_name(table_name)
       return "'#{table_name}_id_seq'::regclass"
     end
   end
