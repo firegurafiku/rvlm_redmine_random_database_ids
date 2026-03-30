@@ -7,7 +7,7 @@ module Rvlm::Redmine::RandomDatabaseIds
     attr_reader :entries
 
     def self.load(path)
-      raw = YAML.safe_load(File.read(path), permitted_classes: [Symbol])
+      raw = YAML.safe_load(File.read(path), aliases: true, permitted_classes: [Symbol])
       new(raw)
     end
 
