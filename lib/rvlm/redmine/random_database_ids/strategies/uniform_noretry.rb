@@ -4,11 +4,13 @@ module Rvlm::Redmine::RandomDatabaseIds
 
     class UniformNoretry < Strategy
 
-      register "uniform_noretry"
+      STRATEGY_NAME = "uniform_noretry".freeze
+      register STRATEGY_NAME
 
       def initialize(params)
         @min = params.fetch("min").to_i
         @max = params.fetch("max").to_i
+        assert @min < @max, "min must be less than max"
       end
 
       def sql_statements(table_name)

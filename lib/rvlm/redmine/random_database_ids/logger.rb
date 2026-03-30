@@ -13,5 +13,9 @@ module Rvlm::Redmine::RandomDatabaseIds
       fatal(msg)
       raise "#{TAG} #{msg}"
     end
+
+    def self.assert(condition, msg)
+      abort(msg) unless condition
+    end
   end
 end
