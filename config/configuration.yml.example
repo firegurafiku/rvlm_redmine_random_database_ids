@@ -16,3 +16,10 @@ issues:
   strategy: uniform_noretry
   min: 10000
   max: 2147483647
+
+# --- coprime_scatter ---
+#issues:
+#  strategy: coprime_scatter
+#  modulo: 2147483647
+#  multiplier: <SomeRandomNumber>
+#  offset: 1

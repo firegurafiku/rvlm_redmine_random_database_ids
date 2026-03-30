@@ -1,6 +1,7 @@
 require_relative "random_database_ids/configuration"
 require_relative "random_database_ids/logger"
 require_relative "random_database_ids/strategy"
+require_relative "random_database_ids/strategies/coprime_scatter"
 require_relative "random_database_ids/strategies/uniform_noretry"
 
 module Rvlm::Redmine::RandomDatabaseIds
