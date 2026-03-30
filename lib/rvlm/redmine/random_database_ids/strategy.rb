@@ -37,7 +37,7 @@ module Rvlm::Redmine::RandomDatabaseIds
       Logger.assert(condition, "#{self.class::STRATEGY_NAME}: #{msg}")
     end
 
-    def quote_ident(name)
+    def qq_ident(name)
       unless name.to_s =~ /\A[a-zA-Z_][a-zA-Z0-9_]*\z/
         raise ArgumentError, "Invalid identifier: #{name.inspect}"
       end
