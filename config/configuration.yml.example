@@ -11,15 +11,17 @@
 # already exist in the table. If you switch strategies, either accept the
 # possibility of conflicts or pick a non-overlapping range.
 
-# --- uniform_noretry ---
-issues:
-  strategy: uniform_noretry
-  min: 10000
-  max: 2147483647
+tables:
 
-# --- coprime_scatter ---
-#issues:
-#  strategy: coprime_scatter
-#  modulo: 2147483647
-#  multiplier: <SomeRandomNumber>
-#  offset: 1
+  # --- uniform_noretry ---
+  issues:
+    strategy: uniform_noretry
+    min: 10000
+    max: 2147483647
+
+  # --- coprime_scatter ---
+  #issues:
+  #  strategy: coprime_scatter
+  #  modulo: 2147483647
+  #  multiplier: <SomeRandomNumber>
+  #  offset: 1

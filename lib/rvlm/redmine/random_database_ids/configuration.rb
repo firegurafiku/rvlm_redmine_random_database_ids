@@ -1,4 +1,5 @@
 require "yaml"
+require_relative "logger"
 
 module Rvlm::Redmine::RandomDatabaseIds
 
@@ -7,12 +8,16 @@ module Rvlm::Redmine::RandomDatabaseIds
     attr_reader :entries
 
     def self.load(path)
-      raw = YAML.safe_load(File.read(path), aliases: true, permitted_classes: [Symbol])
-      new(raw)
+      yaml = YAML.safe_load(File.read(path), aliases: true, permitted_classes: [Symbol])
+      new(yaml)
     end
 
-    def initialize(raw)
-      @entries = raw.map do |table_name, opts|
+    def initialize(yaml)
+      tables = yaml.fetch("tables") do
+        Logger.abort "Missing 'tables' key in configuration"
+      end
+
+      @entries = tables.map do |table_name, opts|
         strategy_name = opts.fetch("strategy")
         params = opts.reject { |k, _| k == "strategy" }
         strategy = Strategy.build(strategy_name, params)
