@@ -1,3 +1,6 @@
+require_relative "../logger"
+require_relative "../strategy"
+
 module Rvlm::Redmine::RandomDatabaseIds
 
   module Strategies

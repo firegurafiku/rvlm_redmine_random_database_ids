@@ -1,5 +1,10 @@
 require "yaml"
 require_relative "logger"
+require_relative "strategy"
+
+# Enabled strategies:
+require_relative "strategies/coprime_scatter"
+require_relative "strategies/uniform_noretry"
 
 module Rvlm::Redmine::RandomDatabaseIds
 
