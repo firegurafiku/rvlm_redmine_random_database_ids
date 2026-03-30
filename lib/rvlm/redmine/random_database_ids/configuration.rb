@@ -5,6 +5,7 @@ require_relative "strategy"
 # Enabled strategies:
 require_relative "strategies/coprime_scatter"
 require_relative "strategies/uniform_noretry"
+require_relative "strategies/uniformly_stratified_random_coprime_scatter"
 
 module Rvlm::Redmine::RandomDatabaseIds
 
