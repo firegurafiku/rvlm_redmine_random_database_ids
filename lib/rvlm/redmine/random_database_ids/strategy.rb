@@ -8,7 +8,7 @@ module Rvlm::Redmine::RandomDatabaseIds
     def self.register(name)
       name = name.to_s
       if REGISTRY.key?(name) && REGISTRY[name] != self
-        raise ArgumentError, "Strategy already registered: #{name}"
+        Logger.abort "Strategy already registered: #{name}"
       end
 
       REGISTRY[name] = self
@@ -19,12 +19,12 @@ module Rvlm::Redmine::RandomDatabaseIds
         return name if strategy.is_a?(klass)
       end
 
-      raise ArgumentError, "Unknown strategy class: #{strategy.class.name}"
+      Logger.abort "Unknown strategy class: #{strategy.class.name}"
     end
 
     def self.build(name, params)
       klass = REGISTRY[name.to_s]
-      raise ArgumentError, "Unknown strategy: #{name}" unless klass
+      Logger.abort "Unknown strategy: #{name}" unless klass
       klass.new(params)
     end
 
@@ -41,7 +41,7 @@ module Rvlm::Redmine::RandomDatabaseIds
 
     def qq_ident(name)
       unless name.to_s =~ /\A[a-zA-Z_][a-zA-Z0-9_]*\z/
-        raise ArgumentError, "Invalid identifier: #{name.inspect}"
+        Logger.abort "Invalid identifier: #{name.inspect}"
       end
       %("#{name}")
     end

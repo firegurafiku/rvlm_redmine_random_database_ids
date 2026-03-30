@@ -12,9 +12,11 @@ module Rvlm::Redmine::RandomDatabaseIds
       Logger.abort "Configuration file not found: #{config_path}"
     end
 
-    unless ActiveRecord::Base.connection.adapter_name =~ /PostgreSQL/i
-      Logger.abort "This plugin requires PostgreSQL. " \
-                   "Current adapter: #{ActiveRecord::Base.connection.adapter_name}"
+    db_adapter_name = ActiveRecord::Base.connection.adapter_name
+    unless db_adapter_name =~ /PostgreSQL/i
+      Logger.abort <<~MSG
+        This plugin requires PostgreSQL. Current adapter: #{db_adapter_name}
+      MSG
     end
 
     configuration = Configuration.load(config_path)
