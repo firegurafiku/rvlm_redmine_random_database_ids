@@ -23,7 +23,7 @@ module Rvlm::Redmine::RandomDatabaseIds
         qq_func = qq_ident("rvlm_random_id_#{table_name}")
         q_sequence = q_sequence_name(table_name)
 
-        create_function = <<~SQL
+        sql_create_function = <<~SQL
           CREATE OR REPLACE FUNCTION #{qq_func}()
             RETURNS integer
             LANGUAGE plpgsql
@@ -40,10 +40,11 @@ module Rvlm::Redmine::RandomDatabaseIds
           $fn$
         SQL
 
-        alter_default = "ALTER TABLE #{qq_table} " \
-                        "ALTER COLUMN id SET DEFAULT #{qq_func}()"
+        sql_alter_default = <<~SQL
+          ALTER TABLE #{qq_table} ALTER COLUMN id SET DEFAULT #{qq_func}()
+        SQL
 
-        [create_function, alter_default]
+        [sql_create_function, sql_alter_default]
       end
     end
   end
