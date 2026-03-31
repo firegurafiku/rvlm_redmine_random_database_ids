@@ -1,8 +1,16 @@
 # Example configuration for rvlm_redmine_random_database_ids.
 #
-# Copy this file to configuration.yml and adjust to your needs. Top-level keys
-# are PostgreSQL table names whose `id` column DEFAULT expression will be
-# overridden on Redmine startup.
+# Copy this file to configuration.yml and adjust to your needs. The keys inside
+# the `tables` section are PostgreSQL table names whose `id` column DEFAULT
+# expression will be overridden on Redmine startup. The `templates` section is
+# optional and can be used as a place for defining reusable configuration with
+# YAML aliases.
+#
+# IMPORTANT:
+# The following example configuration is only valid for a relatively fresh
+# Redmine installation. If you have 10000 or more records in any of the tables,
+# you will need to adjust the parameters to avoid conflicts with existing IDs,
+# or even choose a different strategy.
 #
 # IMPORTANT:
 # Choose a strategy for each table once and stick with it. While it is
@@ -11,17 +19,64 @@
 # already exist in the table. If you switch strategies, either accept the
 # possibility of conflicts or pick a non-overlapping range.
 
+templates:
+  # Here `multiplier` is chosen to be the largest 32-bit prime (which is,
+  # conveniently, 2^31 - 1), so `modulo` can be made anything up to 2^31 - 1,
+  # given that offset + modulo <= 2^31.
+  safe_range_template: &safe_range_template
+    strategy: uniformly_stratified_random_coprime_scatter
+    stratum_size: 10001
+    modulo: 2147473647
+    multiplier: 2147483647
+    offset: 10000
+
 tables:
-
-  # --- uniform_noretry ---
-  issues:
-    strategy: uniform_noretry
-    min: 10000
-    max: 2147483647
-
-  # --- coprime_scatter ---
-  #issues:
-  #  strategy: coprime_scatter
-  #  modulo: 2147483647
-  #  multiplier: <SomeRandomNumber>
-  #  offset: 1
+  attachments               : *safe_range_template
+  auth_sources              : *safe_range_template
+  boards                    : *safe_range_template
+  changes                   : *safe_range_template
+  changesets                : *safe_range_template
+  comments                  : *safe_range_template
+  custom_field_enumerations : *safe_range_template
+  custom_fields             : *safe_range_template
+  custom_values             : *safe_range_template
+  documents                 : *safe_range_template
+  email_addresses           : *safe_range_template
+  enabled_modules           : *safe_range_template
+  enumerations              : *safe_range_template
+  import_items              : *safe_range_template
+  imports                   : *safe_range_template
+  issue_categories          : *safe_range_template
+  issue_relations           : *safe_range_template
+  issue_statuses            : *safe_range_template
+  issues                    : *safe_range_template
+  journal_details           : *safe_range_template
+  journals                  : *safe_range_template
+  member_roles              : *safe_range_template
+  members                   : *safe_range_template
+  messages                  : *safe_range_template
+  news                      : *safe_range_template
+  oauth_access_grants       : *safe_range_template
+  oauth_access_tokens       : *safe_range_template
+  oauth_applications        : *safe_range_template
+  projects                  : *safe_range_template
+  projects_webhooks         : *safe_range_template
+  queries                   : *safe_range_template
+  reactions                 : *safe_range_template
+  repositories              : *safe_range_template
+  roles                     : *safe_range_template
+  settings                  : *safe_range_template
+  time_entries              : *safe_range_template
+  tokens                    : *safe_range_template
+  trackers                  : *safe_range_template
+  user_preferences          : *safe_range_template
+  users                     : *safe_range_template
+  versions                  : *safe_range_template
+  watchers                  : *safe_range_template
+  webhooks                  : *safe_range_template
+  wiki_content_versions     : *safe_range_template
+  wiki_contents             : *safe_range_template
+  wiki_pages                : *safe_range_template
+  wiki_redirects            : *safe_range_template
+  wikis                     : *safe_range_template
+  workflows                 : *safe_range_template
