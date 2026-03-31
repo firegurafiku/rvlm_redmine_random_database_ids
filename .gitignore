@@ -1,0 +1,2 @@
+# Ignore production configuration file, for development convenience.
+config/configuration.yml
